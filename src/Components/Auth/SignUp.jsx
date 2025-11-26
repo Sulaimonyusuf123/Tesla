@@ -77,12 +77,9 @@ const SignUpPage = ({ onNavigateToSignIn }) => {
       <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 to-blue-500/10"></div>
         <div className="relative z-10">
-          {/* Logo */}
+          {/* Logo - Updated to match navbar style */}
           <div className="flex items-center space-x-3 mb-12">
-            <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-2xl font-bold text-white">InvestPro</span>
+            <span className="text-2xl font-bold text-white tracking-wider">TESLA</span>
           </div>
 
           {/* Main Content */}
@@ -144,12 +141,9 @@ const SignUpPage = ({ onNavigateToSignIn }) => {
       {/* Right Side - Sign Up Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
-          {/* Mobile Logo */}
+          {/* Mobile Logo - Updated to match navbar style */}
           <div className="flex lg:hidden items-center justify-center space-x-3 mb-8">
-            <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-2xl font-bold text-white">InvestPro</span>
+            <span className="text-2xl font-bold text-white tracking-wider">TESLA</span>
           </div>
 
           {/* Form Container */}
@@ -161,7 +155,7 @@ const SignUpPage = ({ onNavigateToSignIn }) => {
             </div>
 
             {/* Sign Up Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="space-y-5">
               {/* Full Name */}
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-2">
@@ -317,7 +311,7 @@ const SignUpPage = ({ onNavigateToSignIn }) => {
                   <input
                     type="checkbox"
                     checked={formData.agreeToMarketing}
-                    onChange={(e) => handleInputChange('agreeToMarketing', e.target.checked)}
+                    onChange={(e) => handleInputChange('agreeToMarketing', e.target.value)}
                     className="rounded border-slate-600 bg-slate-800 text-red-500 focus:ring-red-500 focus:ring-offset-slate-800 mt-1"
                   />
                   <p className="text-sm text-slate-300">
@@ -328,14 +322,14 @@ const SignUpPage = ({ onNavigateToSignIn }) => {
 
               {/* Sign Up Button */}
               <button
-                type="submit"
+                onClick={handleSubmit}
                 disabled={!formData.agreeToTerms || formData.password !== formData.confirmPassword}
                 className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 disabled:from-gray-600 disabled:to-gray-700 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-105 disabled:transform-none focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-800 flex items-center justify-center space-x-2 shadow-lg"
               >
                 <span>Create Account</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
-            </form>
+            </div>
 
             {/* Social Sign Up */}
             <div className="mt-8">
@@ -372,7 +366,7 @@ const SignUpPage = ({ onNavigateToSignIn }) => {
                 <button 
                   type="button"
                   onClick={handleSignInClick}
-                  className="text-red-400 hover:text-red-300 font-medium transition-colors  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 rounded px-1"
+                  className="text-red-400 hover:text-red-300 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-slate-800 rounded px-1"
                 >
                   Sign in here
                 </button>
